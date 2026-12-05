@@ -68,6 +68,44 @@ antd-custom-cell {
   }
 }
 
+/* Christmas skin: flakes falling through the header (Components/Christmas.js) */
+.snowflake {
+  position: absolute;
+  top: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  opacity: 0;
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate(0, -8px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(var(--drift, 0px), 90px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake {
+    animation: none;
+    top: 40%;
+    opacity: 0.5;
+  }
+}
+
 /* Mobile styles (< 576px) */
 @media screen and (max-width: 575px) {
   body {

@@ -4,12 +4,15 @@ import Marquee from "react-fast-marquee";
 import { getTranslation } from "../dictionary";
 import StatusRow from "./StatusRow";
 import useIsMobile from "../hooks/useIsMobile";
+import useChristmasSeason from "../hooks/useChristmasSeason";
+import { SnowCap } from "./Christmas";
 
 const DepartureTable = (props) => {
   const [isPaused, setIsPaused] = useState(false);
   const [sortOrder, setSortOrder] = useState("off");
   const [sortField, setSortField] = useState("departureName");
   const isMobile = useIsMobile();
+  const christmas = useChristmasSeason();
   const FONTSIZE = props.fontSize;
   const FONTFAMILYNAME = "DotMatrix";
   const whenHeaderKey = props.hideDepartureCol ? "departure" : "when";
@@ -211,6 +214,7 @@ const DepartureTable = (props) => {
       {/* Desktop Header */}
       {!isMobile && (
         <Row style={styles.headerRow}>
+          {christmas && <SnowCap visible={props.uiVisible !== false} />}
           <Col style={styles.columnName} span={4}>
             {getTranslation(props.language, "line")}
           </Col>
@@ -250,6 +254,7 @@ const DepartureTable = (props) => {
       {/* Mobile Header - without "Abfahrt von" */}
       {isMobile && (
         <Row style={styles.headerRow}>
+          {christmas && <SnowCap compact visible={props.uiVisible !== false} />}
           <Col style={styles.columnName} span={4}>
             {getTranslation(props.language, "line")}
           </Col>

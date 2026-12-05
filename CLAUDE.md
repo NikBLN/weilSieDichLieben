@@ -73,6 +73,11 @@ App (main state manager)
 - The file is maintained via FTP and is not in the repository; the commented example `docs/notice/notice.json` lists all fields and is served by `src/setupProxy.js` in development (see README "Header notice").
 - Closing stores the notice `version` in the `noticeVersion` cookie (only with consent); a different version shows it again.
 
+### Christmas Skin
+
+- From December 1st to 31st (device local time, `src/season.js`) the header logo wears a Santa hat, snow lies on the grey table header row and flakes fall through the header. While auto-hide has slid header and footer away, the snow fades out (`uiVisible` is passed down to `DepartureTable`). All parts are in `Components/Christmas.js`; the flakes are a CSS animation in `index.css` and stand still with reduced motion.
+- `useChristmasSeason` checks the date again every hour, so a board running for days switches on and off without a reload. It makes no request.
+
 ### Station Configuration Schema
 
 Each station object contains:
