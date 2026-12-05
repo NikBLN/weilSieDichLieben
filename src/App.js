@@ -39,7 +39,11 @@ import DonationDisplay from "./Components/DonationDisplay";
 import CookieBanner from "./Components/CookieBanner";
 import LegalModals from "./Components/LegalModals";
 import Notice from "./Components/Notice";
-import { ChristmasHat, HeaderSnowfall } from "./Components/Christmas";
+import {
+  ChristmasHat,
+  ChristmasTrain,
+  HeaderSnowfall,
+} from "./Components/Christmas";
 import { getTranslation } from "./dictionary";
 import { isAlive } from "./api";
 import { fetchNotice, getActiveNotice } from "./notice";
@@ -1134,6 +1138,7 @@ const App = () => {
         }}
       >
         {christmas && <HeaderSnowfall />}
+        {christmas && <ChristmasTrain />}
         {renderHeaderLeftSideContent()}
         {renderHeaderMidContent()}
         {renderHeaderRightSideContent()}
