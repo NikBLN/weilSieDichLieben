@@ -75,7 +75,7 @@ App (main state manager)
 
 ### Christmas Skin
 
-- From December 1st to 31st (device local time, `src/season.js`) the header logo wears a Santa hat, snow lies on the grey table header row and flakes fall through the header. While auto-hide has slid header and footer away, the snow fades out (`uiVisible` is passed down to `DepartureTable`). All parts are in `Components/Christmas.js`; the flakes are a CSS animation in `index.css` and stand still with reduced motion.
+- From December 1st to 31st (device local time, `src/season.js`) the header logo wears a Santa hat, snow lies on the grey table header row and flakes fall through the header. While auto-hide has slid header and footer away, the snow fades out (`uiVisible` is passed down to `DepartureTable`). A small decorated U8 in the style of a wooden toy train glides along the bottom of the header row from left to right, stops for 3 seconds just left of the heart logo, drives on and then pauses 30 seconds (about 19 seconds per run, 13 on mobile); it runs behind icons and logo. The stop position depends on where the logo sits (see the comment in `index.css`). All parts are in `Components/Christmas.js`; flakes and train are CSS animations in `index.css` (no timers). With reduced motion the flakes stand still and the train stays away.
 - `useChristmasSeason` checks the date again every hour, so a board running for days switches on and off without a reload. It makes no request.
 
 ### Station Configuration Schema

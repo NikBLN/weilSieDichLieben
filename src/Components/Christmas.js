@@ -126,3 +126,190 @@ export const HeaderSnowfall = () => (
     ))}
   </div>
 );
+
+// A small decorated U8 in the style of a wooden toy train. It glides along
+// the bottom of the header row from left to right, stops briefly just left of
+// the heart logo, drives on and then pauses for 30 seconds before the next run. Pure CSS animation (index.css, "christmas-train"),
+// so no timers; with reduced motion it stays away. It sits behind the icons
+// and the logo. Coordinates use the viewBox 0 0 150 29, front on the right.
+const TRAIN = {
+  body: "#f2a516",
+  highlight: "#f8c04c",
+  shade: "#d4890e",
+  frame: "#2a2118",
+  pane: "#ffe9b0",
+};
+const TRAIN_DOORS = [16, 68.5, 120.5];
+const TRAIN_RIGHT_PANES = [84.3, 92.9, 101.5, 110.1];
+const TRAIN_U_SIGNS = [10, 135];
+const TRAIN_LIGHT_COLORS = ["#ff5a5a", "#ffe08a", "#5fd47a", "#6cb6ff"];
+const TRAIN_BULB_STEP = 142 / 14;
+const TRAIN_BULBS = Array.from(
+  { length: 14 },
+  (_, i) => 4 + (i + 0.5) * TRAIN_BULB_STEP
+);
+const TRAIN_GARLAND_PATH =
+  "M4,6.2" +
+  TRAIN_BULBS.map((x) => ` Q${x},8.6 ${x + TRAIN_BULB_STEP / 2},6.2`).join("");
+const TRAIN_ROOF_SNOW =
+  "M2.6,5.3 C6,2.8 12,2.4 18,3.2 C25,4 30,2.2 38,2.6 C46,3 50,4 58,3.2 " +
+  "C66,2.4 72,2.6 80,3.4 C88,4.2 94,2.4 102,2.8 C110,3.2 116,4 124,3.2 " +
+  "C132,2.4 140,2.8 147.4,5 L147.4,5.6 C140,5.9 136,5.4 130,5.9 " +
+  "C129.4,6.9 127.8,6.9 127.4,5.9 C110,5.4 96,6.1 84,5.7 C83.5,6.8 81.6,6.8 81.2,5.7 " +
+  "C66,5.3 50,6 36,5.6 C35.5,6.6 33.8,6.6 33.4,5.6 C22,5.4 10,6 2.6,5.6 Z";
+const WREATH = { x: 137.25, y: 19.6 };
+const WREATH_BERRIES = [20, 80, 140, 200, 260, 320].map((deg) => {
+  const rad = (deg * Math.PI) / 180;
+  return { x: WREATH.x + 2 * Math.cos(rad), y: WREATH.y + 2 * Math.sin(rad) };
+});
+
+const TrainPane = ({ x, y, width, height, fill = TRAIN.pane }) => (
+  <rect x={x} y={y} width={width} height={height} rx="0.35" fill={fill} />
+);
+
+const TrainWindowFrame = ({ x }) => (
+  <rect x={x} y="9" width="35" height="10.6" rx="0.6" fill={TRAIN.frame} />
+);
+
+export const ChristmasTrain = () => (
+  <div
+    data-testid="christmas-train"
+    aria-hidden="true"
+    className="christmas-train-track"
+  >
+    <div className="christmas-train-run">
+      <svg className="christmas-train" viewBox="0 0 150 29">
+        {/* Body: a lacquered wooden block on a slim underframe, no wheels */}
+        <rect x="2" y="5" width="146" height="21" rx="1.4" fill={TRAIN.body} />
+        <rect x="3" y="5" width="144" height="1.1" rx="0.5" fill={TRAIN.highlight} />
+        <rect x="3" y="24.9" width="144" height="1.1" rx="0.5" fill={TRAIN.shade} />
+        <rect x="12" y="26" width="126" height="2.4" rx="0.8" fill="#1f1f1f" />
+        <rect x="12" y="26" width="126" height="0.6" fill="#3a3a3a" />
+
+        {/* End windows */}
+        {[4.5, 141.5].map((x) => (
+          <g key={x}>
+            <rect
+              x={x}
+              y="9"
+              width="4"
+              height="13"
+              rx="0.5"
+              fill="none"
+              stroke={TRAIN.frame}
+              strokeWidth="0.6"
+            />
+            <TrainPane x={x + 0.9} y={10} width={2.2} height={4.4} fill={TRAIN.frame} />
+          </g>
+        ))}
+
+        {/* Double doors */}
+        {TRAIN_DOORS.map((x) => (
+          <g key={x}>
+            <rect
+              x={x}
+              y="8.5"
+              width="13"
+              height="16.4"
+              rx="0.4"
+              fill={TRAIN.body}
+              stroke={TRAIN.frame}
+              strokeWidth="0.6"
+            />
+            <line
+              x1={x + 6.5}
+              y1="8.5"
+              x2={x + 6.5}
+              y2="24.9"
+              stroke={TRAIN.frame}
+              strokeWidth="0.5"
+            />
+            {[x + 1.2, x + 7.6].map((leaf) => (
+              <g key={leaf}>
+                <rect x={leaf} y="9.8" width="4.2" height="6.2" rx="0.6" fill={TRAIN.frame} />
+                <TrainPane x={leaf + 0.6} y={10.4} width={3} height={5} />
+              </g>
+            ))}
+          </g>
+        ))}
+
+        {/* Left window group with the destination sign */}
+        <TrainWindowFrame x={31} />
+        <TrainPane x={31.8} y={9.8} width={9.6} height={9} />
+        <TrainPane x={55.6} y={9.8} width={9.6} height={9} />
+        <rect x="42.4" y="9.8" width="12.2" height="4.2" rx="0.4" fill="#120d08" />
+        <text
+          x="48.5"
+          y="13.1"
+          textAnchor="middle"
+          fontFamily="Menlo, Consolas, monospace"
+          fontWeight="700"
+          fontSize="3.3"
+          fill="#ffb020"
+        >
+          U8
+        </text>
+        <TrainPane x={42.4} y={14.8} width={12.2} height={4} />
+
+        {/* Right window group */}
+        <TrainWindowFrame x={83.5} />
+        {TRAIN_RIGHT_PANES.map((x) => (
+          <TrainPane key={x} x={x} y={9.8} width={7.8} height={9} />
+        ))}
+
+        {/* U signs at both ends */}
+        {TRAIN_U_SIGNS.map((x) => (
+          <g key={x}>
+            <rect x={x} y="9.5" width="4.5" height="4.5" rx="0.6" fill="#115d91" />
+            <path
+              d={`M${x + 1.2},10.5 V12.1 C${x + 1.2},12.95 ${x + 1.7},13.25 ${x + 2.25},13.25 C${x + 2.8},13.25 ${x + 3.3},12.95 ${x + 3.3},12.1 V10.5`}
+              fill="none"
+              stroke="#ffffff"
+              strokeWidth="0.65"
+            />
+          </g>
+        ))}
+
+        {/* Wreath with a red bow at the front */}
+        <circle
+          cx={WREATH.x}
+          cy={WREATH.y}
+          r="2"
+          fill="none"
+          stroke="#2f7d32"
+          strokeWidth="1.3"
+        />
+        {WREATH_BERRIES.map((berry) => (
+          <circle key={berry.x} cx={berry.x} cy={berry.y} r="0.38" fill="#e23b3b" />
+        ))}
+        <path
+          fill="#d42a2a"
+          d={`M${WREATH.x},21.5 L136.15,22.5 L136.55,21.3 Z M${WREATH.x},21.5 L138.35,22.5 L137.95,21.3 Z`}
+        />
+        <circle cx={WREATH.x} cy="21.5" r="0.5" fill="#d42a2a" />
+
+        {/* Headlight at the front, tail light at the back */}
+        <circle cx="146.3" cy="23" r="2.6" fill="#fff4c2" opacity="0.3" />
+        <circle cx="146.3" cy="23" r="0.9" fill="#fff8dc" />
+        <circle cx="3.7" cy="23" r="1.8" fill="#ff4d4d" opacity="0.3" />
+        <circle cx="3.7" cy="23" r="0.7" fill="#ff5a5a" />
+
+        {/* Snow on the roof */}
+        <path d={TRAIN_ROOF_SNOW} fill="#b9c4ce" transform="translate(0 0.6)" />
+        <path d={TRAIN_ROOF_SNOW} fill="#ffffff" />
+
+        {/* Fairy lights along the roof edge */}
+        <path d={TRAIN_GARLAND_PATH} fill="none" stroke="#2e6b34" strokeWidth="0.45" />
+        {TRAIN_BULBS.map((x, i) => {
+          const color = TRAIN_LIGHT_COLORS[i % TRAIN_LIGHT_COLORS.length];
+          return (
+            <g key={x}>
+              <circle cx={x} cy="7.9" r="1.9" fill={color} opacity="0.28" />
+              <circle cx={x} cy="7.9" r="0.85" fill={color} />
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  </div>
+);

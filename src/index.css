@@ -106,6 +106,151 @@ antd-custom-cell {
   }
 }
 
+/* Christmas skin: toy U-Bahn crossing the header (Components/Christmas.js).
+   One cycle: the train rolls in from the left and brakes just left of the
+   heart logo (8 s), stops (3 s), pulls away and leaves on the right (8 s),
+   then pauses (30 s). The run layer moves by the header width (0 -> 50% ->
+   100%), the train by its own width, so it starts just outside the left edge
+   and ends just outside the right edge. At the stop the train is pulled back
+   so its front sits a few px left of the logo, which is 4px right of the
+   centre on desktop and 16px left of it on mobile (asymmetric icon groups).
+   Both layers share keyframe times and timing functions, so they move as one.
+   z-index -1 keeps it above the header background but behind icons and logo. */
+.christmas-train-track {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.christmas-train-run,
+.christmas-train {
+  animation-duration: 49s;
+  animation-delay: 2s;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.christmas-train-run {
+  position: absolute;
+  left: 0;
+  /* Bottom of the header row: 14px padding + 48px logo + 8px - train height */
+  top: 41px;
+  width: 100%;
+  height: 29px;
+  animation-name: christmasTrainRun;
+}
+
+.christmas-train {
+  position: absolute;
+  right: 100%;
+  top: 0;
+  width: 150px;
+  height: 29px;
+  display: block;
+  overflow: visible;
+  animation-name: christmasTrainCar;
+}
+
+@keyframes christmasTrainRun {
+  0% {
+    transform: translateX(0);
+    animation-timing-function: cubic-bezier(0.25, 0.45, 0.5, 1);
+  }
+  16.33% {
+    transform: translateX(50%);
+  }
+  22.45% {
+    transform: translateX(50%);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0.55);
+  }
+  38.78%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes christmasTrainCar {
+  0% {
+    transform: translateX(0);
+    animation-timing-function: cubic-bezier(0.25, 0.45, 0.5, 1);
+  }
+  16.33% {
+    transform: translateX(-34px);
+  }
+  22.45% {
+    transform: translateX(-34px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0.55);
+  }
+  38.78%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Mobile: smaller train (36px logo row); 5 s in, 3 s stop, 5 s out, 30 s pause */
+@media screen and (max-width: 575px) {
+  .christmas-train-run,
+  .christmas-train {
+    animation-duration: 43s;
+  }
+
+  .christmas-train-run {
+    top: 36px;
+    height: 22px;
+    animation-name: christmasTrainRunMobile;
+  }
+
+  .christmas-train {
+    width: 114px;
+    height: 22px;
+    animation-name: christmasTrainCarMobile;
+  }
+}
+
+@keyframes christmasTrainRunMobile {
+  0% {
+    transform: translateX(0);
+    animation-timing-function: cubic-bezier(0.25, 0.45, 0.5, 1);
+  }
+  11.63% {
+    transform: translateX(50%);
+  }
+  18.6% {
+    transform: translateX(50%);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0.55);
+  }
+  30.23%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes christmasTrainCarMobile {
+  0% {
+    transform: translateX(0);
+    animation-timing-function: cubic-bezier(0.25, 0.45, 0.5, 1);
+  }
+  11.63% {
+    transform: translateX(-44px);
+  }
+  18.6% {
+    transform: translateX(-44px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0.55);
+  }
+  30.23%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-train-track {
+    display: none;
+  }
+}
+
 /* Mobile styles (< 576px) */
 @media screen and (max-width: 575px) {
   body {
