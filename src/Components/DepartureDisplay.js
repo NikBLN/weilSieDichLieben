@@ -145,6 +145,7 @@ const DepartureDisplay = (props) => {
         hideDepartureCol={props.hideDepartureCol}
         language={props.language}
         statusMessage={getStatusMessage()}
+        uiVisible={props.uiVisible}
       />
     </div>
   );

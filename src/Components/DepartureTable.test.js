@@ -197,3 +197,56 @@ describe('DepartureTable sorting', () => {
     });
   });
 });
+
+describe('DepartureTable Christmas snow', () => {
+  const props = {
+    fontSize: 16,
+    remarksVisibility: false,
+    language: 'de',
+    dataSource: [],
+  };
+
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
+  test('shows snow on the header row in December', () => {
+    jest.useFakeTimers();
+    jest.setSystemTime(new Date(2026, 11, 5, 12, 0, 0));
+    render(<DepartureTable {...props} />);
+    expect(screen.getByTestId('snow-cap')).toBeTruthy();
+  });
+
+  test('shows no snow outside December', () => {
+    jest.useFakeTimers();
+    jest.setSystemTime(new Date(2027, 0, 1, 0, 0, 0));
+    render(<DepartureTable {...props} />);
+    expect(screen.queryByTestId('snow-cap')).toBeNull();
+  });
+});
+
+describe('DepartureTable Christmas snow with auto-hide', () => {
+  const props = {
+    fontSize: 16,
+    remarksVisibility: false,
+    language: 'de',
+    dataSource: [],
+  };
+
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
+  test('fades the snow out while header and footer are hidden', () => {
+    jest.useFakeTimers();
+    jest.setSystemTime(new Date(2026, 11, 5, 12, 0, 0));
+    const { rerender } = render(<DepartureTable {...props} uiVisible />);
+    expect(screen.getByTestId('snow-cap').style.opacity).toBe('1');
+
+    rerender(<DepartureTable {...props} uiVisible={false} />);
+    expect(screen.getByTestId('snow-cap').style.opacity).toBe('0');
+
+    rerender(<DepartureTable {...props} uiVisible />);
+    expect(screen.getByTestId('snow-cap').style.opacity).toBe('1');
+  });
+});

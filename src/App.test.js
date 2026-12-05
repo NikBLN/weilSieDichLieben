@@ -237,4 +237,20 @@ describe("App auto-hide layout", () => {
       expect(content.style.paddingBottom).toBe("0px");
     });
   });
+
+  test("puts the hat on the logo and lets snow fall in December", async () => {
+    jest.setSystemTime(new Date(2026, 11, 1, 0, 0, 0));
+    render(<App />);
+    await act(async () => {});
+    expect(screen.getByTestId("christmas-hat")).toBeTruthy();
+    expect(screen.getByTestId("header-snowfall")).toBeTruthy();
+  });
+
+  test("shows no Christmas decoration in January", async () => {
+    jest.setSystemTime(new Date(2027, 0, 1, 0, 0, 0));
+    render(<App />);
+    await act(async () => {});
+    expect(screen.queryByTestId("christmas-hat")).toBeNull();
+    expect(screen.queryByTestId("header-snowfall")).toBeNull();
+  });
 });

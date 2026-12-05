@@ -20,6 +20,7 @@ import Icon, {
   MenuOutlined,
 } from "@ant-design/icons";
 import useIsMobile from "./hooks/useIsMobile";
+import useChristmasSeason from "./hooks/useChristmasSeason";
 import bvgIcon from "./images/BVG.png";
 import payPalQrCode from "./images/PayPalQrCode.png";
 import DepartureDisplay from "./Components/DepartureDisplay";
@@ -38,6 +39,7 @@ import DonationDisplay from "./Components/DonationDisplay";
 import CookieBanner from "./Components/CookieBanner";
 import LegalModals from "./Components/LegalModals";
 import Notice from "./Components/Notice";
+import { ChristmasHat, HeaderSnowfall } from "./Components/Christmas";
 import { getTranslation } from "./dictionary";
 import { isAlive } from "./api";
 import { fetchNotice, getActiveNotice } from "./notice";
@@ -62,6 +64,7 @@ const App = () => {
   const [autoHideEnabled, setAutoHideEnabled] = useState(false);
   const [uiVisible, setUiVisible] = useState(true);
   const [isPulsing, setIsPulsing] = useState(false);
+  const christmas = useChristmasSeason();
   const [cookieConsent, setCookieConsent] = useState(() => {
     const stored = document.cookie.replace(
       /(?:(?:^|.*;\s*)cookieConsent\s*=\s*([^;]*).*$)|^.*$/,
@@ -969,12 +972,18 @@ const App = () => {
           flex: isMobile ? 1 : "0 0 auto",
         }}
       >
-        <img
-          src={bvgIcon}
-          style={{ height: isMobile ? "36px" : "48px" }}
-          alt="Icon"
+        {/* The hat pulses together with the logo. */}
+        <div
           className={isPulsing ? "pulse-animation" : ""}
-        />
+          style={{ position: "relative", display: "flex" }}
+        >
+          <img
+            src={bvgIcon}
+            style={{ height: isMobile ? "36px" : "48px" }}
+            alt="Icon"
+          />
+          {christmas && <ChristmasHat />}
+        </div>
       </div>
     );
   };
@@ -1113,7 +1122,8 @@ const App = () => {
         style={{
           display: "flex",
           flexWrap: "wrap",
-          padding: "8px",
+          // The Christmas hat reaches above the logo.
+          padding: christmas ? "14px 8px 8px" : "8px",
           transform: uiVisible ? "translateY(0)" : "translateY(-100%)",
           transition: "transform 0.3s ease-in-out",
           position: "absolute",
@@ -1123,6 +1133,7 @@ const App = () => {
           boxSizing: "border-box",
         }}
       >
+        {christmas && <HeaderSnowfall />}
         {renderHeaderLeftSideContent()}
         {renderHeaderMidContent()}
         {renderHeaderRightSideContent()}
@@ -1185,6 +1196,7 @@ const App = () => {
               standardRemarksVisibility={standardRemarksVisibility}
               language={language}
               onApiAvailabilityChange={setApiIsAvailable}
+              uiVisible={uiVisible}
             />
           </div>
         )}
