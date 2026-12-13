@@ -32,11 +32,11 @@ const jsonResponse = (body, status = 200) =>
 const requestedUrl = () => new URL(global.fetch.mock.calls[0][0]);
 
 beforeEach(() => {
-  global.fetch = jest.fn(() => jsonResponse({ departures: [] }));
+  global.fetch = vi.fn(() => jsonResponse({ departures: [] }));
 });
 
 afterEach(() => {
-  jest.resetAllMocks();
+  vi.resetAllMocks();
 });
 
 describe("getDepartures", () => {
@@ -87,7 +87,7 @@ describe("getDepartures", () => {
   });
 
   test("throws ApiError with status and code", async () => {
-    global.fetch = jest.fn(() =>
+    global.fetch = vi.fn(() =>
       jsonResponse({ error: { code: "upstream_timeout", message: "x" } }, 503),
     );
     const err = await getDepartures(station).catch((e) => e);
@@ -98,14 +98,14 @@ describe("getDepartures", () => {
   });
 
   test("treats network failures as unavailable", async () => {
-    global.fetch = jest.fn(() => Promise.reject(new TypeError("Failed to fetch")));
+    global.fetch = vi.fn(() => Promise.reject(new TypeError("Failed to fetch")));
     const err = await getDepartures(station).catch((e) => e);
     expect(err.status).toBe(0);
     expect(isUnavailableError(err)).toBe(true);
   });
 
   test("does not treat invalid parameters as unavailable", async () => {
-    global.fetch = jest.fn(() =>
+    global.fetch = vi.fn(() =>
       jsonResponse({ error: { code: "unknown_stop", message: "x" } }, 400),
     );
     const err = await getDepartures(station).catch((e) => e);
@@ -116,7 +116,7 @@ describe("getDepartures", () => {
 describe("searchStations", () => {
   test("returns the stations of the response", async () => {
     const stations = [{ id: "900100003", name: "Alex", lat: 52.5, lon: 13.4 }];
-    global.fetch = jest.fn(() => jsonResponse({ stations }));
+    global.fetch = vi.fn(() => jsonResponse({ stations }));
     await expect(searchStations("Alex", { language: "en" })).resolves.toEqual(
       stations,
     );
@@ -126,11 +126,11 @@ describe("searchStations", () => {
 
 describe("isAlive", () => {
   test("is true only for ok responses", async () => {
-    global.fetch = jest.fn(() => jsonResponse({ ok: true }));
+    global.fetch = vi.fn(() => jsonResponse({ ok: true }));
     await expect(isAlive()).resolves.toBe(true);
-    global.fetch = jest.fn(() => jsonResponse({ ok: false }, 503));
+    global.fetch = vi.fn(() => jsonResponse({ ok: false }, 503));
     await expect(isAlive()).resolves.toBe(false);
-    global.fetch = jest.fn(() => Promise.reject(new TypeError("offline")));
+    global.fetch = vi.fn(() => Promise.reject(new TypeError("offline")));
     await expect(isAlive()).resolves.toBe(false);
   });
 });
@@ -185,14 +185,14 @@ describe("toColumnData", () => {
   });
 
   test("uses the current time by default", () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     try {
-      jest.setSystemTime(now);
+      vi.setSystemTime(now);
       expect(toColumnData([[departure]])[0].when).toBe(6);
-      jest.advanceTimersByTime(120000);
+      vi.advanceTimersByTime(120000);
       expect(toColumnData([[departure]])[0].when).toBe(4);
     } finally {
-      jest.useRealTimers();
+      vi.useRealTimers();
     }
   });
 

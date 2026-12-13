@@ -91,7 +91,7 @@ describe("fetchNotice", () => {
   });
 
   test("loads the notice without cache", async () => {
-    global.fetch = jest.fn(() =>
+    global.fetch = vi.fn(() =>
       Promise.resolve({
         ok: true,
         text: () => Promise.resolve('{\n  // comment\n  "title": "Hinweis"\n}'),
@@ -103,10 +103,10 @@ describe("fetchNotice", () => {
   });
 
   test("returns null when the file is missing or not JSON", async () => {
-    global.fetch = jest.fn(() => Promise.resolve({ ok: false }));
+    global.fetch = vi.fn(() => Promise.resolve({ ok: false }));
     await expect(fetchNotice()).resolves.toBeNull();
 
-    global.fetch = jest.fn(() =>
+    global.fetch = vi.fn(() =>
       Promise.resolve({
         ok: true,
         text: () => Promise.resolve("<!doctype html><html></html>"),

@@ -60,9 +60,7 @@ test('keeps the general settings card body contained within the card', () => {
   );
 
   // The card container has no semantic role, so direct DOM lookup is the least brittle option here.
-  // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
   const card = container.querySelector('.general-settings-card');
-  // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
   const cardBody = container.querySelector('.general-settings-card .ant-card-body');
 
   expect(card).toBeTruthy();

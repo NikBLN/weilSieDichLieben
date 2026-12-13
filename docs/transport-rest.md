@@ -22,7 +22,7 @@ else needs to change.
 | `getDepartures(station, { language, standardRemarks, signal })` | `[{ tripId, line, product, direction, stop: { id, name, lat, lon }, plannedWhen, when, cancelled, platform, remarks: [{ type, summary?, text }] }]` |
 | `isAlive({ signal })` | `true` or `false` |
 
-Set `REACT_APP_API_BASE_URL` in `.env.development.local` and
+Set `VITE_API_BASE_URL` in `.env.development.local` and
 `.env.production.local` to `https://v6.bvg.transport.rest` (or your own
 transport.rest instance) so `apiGet` in [`src/api/client.js`](../src/api/client.js)
 points there.

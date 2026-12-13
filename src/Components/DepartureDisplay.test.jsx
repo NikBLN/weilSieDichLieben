@@ -21,9 +21,9 @@ import { act, render, screen, waitFor } from "@testing-library/react";
 import DepartureDisplay from "./DepartureDisplay";
 import { ApiError, getDepartures } from "../api";
 
-jest.mock("../api", () => {
-  const actual = jest.requireActual("../api");
-  return { ...actual, getDepartures: jest.fn() };
+vi.mock("../api", async () => {
+  const actual = await vi.importActual("../api");
+  return { ...actual, getDepartures: vi.fn() };
 });
 
 const baseStation = {
@@ -72,7 +72,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  jest.resetAllMocks();
+  vi.resetAllMocks();
 });
 
 test("does not fetch when no stations", async () => {
@@ -101,15 +101,15 @@ test("shows departures and marks cancelled ones", async () => {
 });
 
 test("reports an unavailable API on 503", async () => {
-  const onApiAvailabilityChange = jest.fn();
+  const onApiAvailabilityChange = vi.fn();
   getDepartures.mockRejectedValue(new ApiError(503, "upstream_timeout", "x"));
-  jest.spyOn(console, "error").mockImplementation(() => {});
+  vi.spyOn(console, "error").mockImplementation(() => {});
   renderDisplay({ onApiAvailabilityChange });
   await waitFor(() => expect(onApiAvailabilityChange).toHaveBeenCalledWith(false));
 });
 
 test("reports an available API after a successful fetch", async () => {
-  const onApiAvailabilityChange = jest.fn();
+  const onApiAvailabilityChange = vi.fn();
   renderDisplay({ onApiAvailabilityChange });
   await waitFor(() => expect(onApiAvailabilityChange).toHaveBeenCalledWith(true));
 });
@@ -121,8 +121,8 @@ test("shows the other stations when one station fails", async () => {
       ? Promise.reject(new ApiError(400, "invalid_parameter", "x"))
       : Promise.resolve([departure()]),
   );
-  const onApiAvailabilityChange = jest.fn();
-  jest.spyOn(console, "error").mockImplementation(() => {});
+  const onApiAvailabilityChange = vi.fn();
+  vi.spyOn(console, "error").mockImplementation(() => {});
   renderDisplay({
     selectedStations: [baseStation, otherStation],
     onApiAvailabilityChange,
@@ -152,14 +152,14 @@ test("says when the API is unreachable", async () => {
   getDepartures.mockRejectedValue(
     new ApiError(0, "network_error", "Failed to fetch"),
   );
-  jest.spyOn(console, "error").mockImplementation(() => {});
+  vi.spyOn(console, "error").mockImplementation(() => {});
   renderDisplay();
   expect(await screen.findByText("The BVG API is not reachable.")).toBeTruthy();
 });
 
 test("says when the API answers with an error", async () => {
   getDepartures.mockRejectedValue(new ApiError(503, "upstream_timeout", "x"));
-  jest.spyOn(console, "error").mockImplementation(() => {});
+  vi.spyOn(console, "error").mockImplementation(() => {});
   renderDisplay();
   expect(
     await screen.findByText("The BVG API responded with an error."),
@@ -173,7 +173,7 @@ test("shows the stations that loaded and reports the ones that failed", async ()
       ? Promise.reject(new ApiError(429, "rate_limited", "x"))
       : Promise.resolve([departure()]),
   );
-  jest.spyOn(console, "error").mockImplementation(() => {});
+  vi.spyOn(console, "error").mockImplementation(() => {});
   renderDisplay({ selectedStations: [baseStation, otherStation] });
   expect(await screen.findByText("S Ahrensfelde Bhf (Berlin)")).toBeTruthy();
   expect(screen.getByRole("status").textContent).toContain(
@@ -188,7 +188,7 @@ describe("refresh", () => {
   // Moves the clock forward and lets running fetches settle.
   const advance = async (seconds) => {
     await act(async () => {
-      jest.advanceTimersByTime(seconds * 1000);
+      vi.advanceTimersByTime(seconds * 1000);
     });
   };
 
@@ -199,13 +199,13 @@ describe("refresh", () => {
   };
 
   beforeEach(() => {
-    jest.useFakeTimers();
-    jest.setSystemTime(START);
+    vi.useFakeTimers();
+    vi.setSystemTime(START);
   });
 
   afterEach(() => {
-    jest.runOnlyPendingTimers();
-    jest.useRealTimers();
+    vi.runOnlyPendingTimers();
+    vi.useRealTimers();
   });
 
   test("fetches on load and then every 120 seconds", async () => {

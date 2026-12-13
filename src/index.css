@@ -68,7 +68,7 @@ antd-custom-cell {
   }
 }
 
-/* Christmas skin: flakes falling through the header (Components/Christmas.js) */
+/* Christmas skin: flakes falling through the header (Components/Christmas.jsx) */
 .snowflake {
   position: absolute;
   top: 0;
@@ -106,7 +106,7 @@ antd-custom-cell {
   }
 }
 
-/* Christmas skin: toy U-Bahn crossing the header (Components/Christmas.js).
+/* Christmas skin: toy U-Bahn crossing the header (Components/Christmas.jsx).
    One cycle: the train rolls in from the left and brakes just left of the
    heart logo (8 s), stops (3 s), pulls away and leaves on the right (8 s),
    then pauses (30 s). The run layer moves by the header width (0 -> 50% ->

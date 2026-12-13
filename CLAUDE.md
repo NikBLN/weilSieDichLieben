@@ -9,22 +9,30 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 npm run mock-api   # sample data on http://localhost:8787/v1 (or the real API locally)
 npm start
 ```
-Opens at http://localhost:3000 with hot reload. The mock API in `scripts/mock-api.js` must keep returning the same format as the real API (see README "API"). `docs/transport-rest.md` explains how to run a private copy with transport.rest.
+Vite dev server on http://localhost:3000 with hot reload (`npm start -- --host` to reach it from other devices). The mock API in `scripts/mock-api.js` must keep returning the same format as the real API (see README "API"). `docs/transport-rest.md` explains how to run a private copy with transport.rest.
 
 **Run tests:**
 ```bash
-npm test -- --watchAll=false
+npm test
 ```
-Uses Jest with React Testing Library. For single test file:
+Uses Vitest with React Testing Library (`npm run test:watch` re-runs on changes). For single test file:
 ```bash
-npm test ComponentName.test.js
+npm test -- ComponentName.test.jsx
 ```
+
+**Lint:**
+```bash
+npm run lint
+```
+ESLint with the config in `eslint.config.mjs`.
 
 **Build for production:**
 ```bash
 npm run build
 ```
-Creates optimized production build in `build/` directory.
+Creates optimized production build in `build/` directory (Vite, configured in `vite.config.mjs`). The deploy workflows upload this folder.
+
+The tooling needs Node 22.22+ or 24.15+; the workflows use Node 24. Files that contain JSX must end in `.jsx`.
 
 ## Application Architecture
 
@@ -33,7 +41,7 @@ This is a React 18 application that creates a customizable BVG (Berlin public tr
 ### Core Architecture Patterns
 
 **State Management:**
-- All critical state lives in `App.js` (stations, settings, UI visibility)
+- All critical state lives in `App.jsx` (stations, settings, UI visibility)
 - Cookie-based persistence for user preferences (with GDPR consent)
 - URL parameters for shareable configurations
 - Departures are fetched every 120 seconds; the countdown runs locally in between (see "Real-time Features")
@@ -60,7 +68,7 @@ App (main state manager)
 
 **weilsiedichlieben API** (`https://api.weilsiedichlieben.de/v1`):
 - All calls go through `src/api/` (`searchStations`, `getDepartures`, `isAlive`). Components never call `fetch` for timetable data.
-- Base URL from `REACT_APP_API_BASE_URL`: `.env.development` points to a local API on `http://localhost:8787/v1`, `.env.production` to the deployed one.
+- Base URL from `VITE_API_BASE_URL`: `.env.development` points to a local API on `http://localhost:8787/v1`, `.env.production` to the deployed one.
 - Endpoints: `/health`, `/stations?q&lang`, `/departures?stop&products&offset&results&direction&remarks&lang`.
 - Always build query parameters in the fixed order used in `src/api/index.js`; the API caches by full URL.
 - Errors are `{ error: { code, message } }`. `isUnavailableError` (network, 429, 503) drives the "API not available" hint in `App`.
@@ -69,13 +77,13 @@ App (main state manager)
 
 ### Header Notice
 
-- `src/notice.js` loads `/notice.json` from the web server (on start and every 30 minutes) and checks it; `Components/Notice.js` renders it in the header.
-- The file is maintained via FTP and is not in the repository; the commented example `docs/notice/notice.json` lists all fields and is served by `src/setupProxy.js` in development (see README "Header notice").
+- `src/notice.js` loads `/notice.json` from the web server (on start and every 30 minutes) and checks it; `Components/Notice.jsx` renders it in the header.
+- The file is maintained via FTP and is not in the repository; the commented example `docs/notice/notice.json` lists all fields and is served by the `dev-notice` plugin in `vite.config.mjs` in development (see README "Header notice").
 - Closing stores the notice `version` in the `noticeVersion` cookie (only with consent); a different version shows it again.
 
 ### Christmas Skin
 
-- From December 1st to 31st (device local time, `src/season.js`) the header logo wears a Santa hat, snow lies on the grey table header row and flakes fall through the header. While auto-hide has slid header and footer away, the snow fades out (`uiVisible` is passed down to `DepartureTable`). A small decorated U8 in the style of a wooden toy train glides along the bottom of the header row from left to right, stops for 3 seconds just left of the heart logo, drives on and then pauses 30 seconds (about 19 seconds per run, 13 on mobile); it runs behind icons and logo. The stop position depends on where the logo sits (see the comment in `index.css`). All parts are in `Components/Christmas.js`; flakes and train are CSS animations in `index.css` (no timers). With reduced motion the flakes stand still and the train stays away.
+- From December 1st to 31st (device local time, `src/season.js`) the header logo wears a Santa hat, snow lies on the grey table header row and flakes fall through the header. While auto-hide has slid header and footer away, the snow fades out (`uiVisible` is passed down to `DepartureTable`). A small decorated U8 in the style of a wooden toy train glides along the bottom of the header row from left to right, stops for 3 seconds just left of the heart logo, drives on and then pauses 30 seconds (about 19 seconds per run, 13 on mobile); it runs behind icons and logo. The stop position depends on where the logo sits (see the comment in `index.css`). All parts are in `Components/Christmas.jsx`; flakes and train are CSS animations in `index.css` (no timers). With reduced motion the flakes stand still and the train stays away.
 - `useChristmasSeason` checks the date again every hour, so a board running for days switches on and off without a reload. It makes no request.
 
 ### Station Configuration Schema
@@ -107,8 +115,10 @@ Uses `dictionary.js` with `getTranslation(language, "key")` function. Supports G
 - Component tests using React Testing Library
 - Mocks for external dependencies (matchMedia)
 - Components mock `../api` instead of `fetch`; `src/api/index.test.js` covers URLs and the row conversion
-- CRA resets mocks before each test, so set mock implementations in `beforeEach`
-- Test files follow `ComponentName.test.js` naming
+- Tests use Vitest globals (`vi.fn`, `vi.mock`, `vi.useFakeTimers`); a mocked component module returns `{ default: ... }`
+- Vitest resets mocks before each test (`mockReset` in `vite.config.mjs`), so set mock implementations in `beforeEach`
+- `src/setupTests.js` lets `waitFor`/`findBy` advance fake timers
+- Test files follow `ComponentName.test.jsx` naming (`.test.js` without JSX)
 - Focus on user interactions and rendering behavior
 
 ### Cookie and Privacy Handling
