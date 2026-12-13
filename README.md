@@ -52,10 +52,10 @@ npm install
 ```
 
 ### Running Locally
-The API behind weilsiedichlieben.de is private and only answers requests from
-weilsiedichlieben.de, so a local copy gets no data from it. For working on the
-app, start the mock API with sample data in one terminal and the app in a
-second one:
+The API behind weilsiedichlieben.de is private and reserved for
+weilsiedichlieben.de. Using it for your own copy, other websites, apps or
+scripts is not permitted. For working on the app, start the mock API with
+sample data in one terminal and the app in a second one:
 
 ```bash
 npm run mock-api   # sample data on http://localhost:8787/v1
