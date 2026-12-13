@@ -2,21 +2,27 @@ import { act, render, screen, waitFor } from "@testing-library/react";
 import App from "./App";
 import { isAlive } from "./api";
 
-jest.mock("./Components/DepartureDisplay", () => () => (
-  <div data-testid="mock-departure-display">Departure display</div>
-));
+vi.mock("./Components/DepartureDisplay", () => ({
+  default: () => (
+    <div data-testid="mock-departure-display">Departure display</div>
+  ),
+}));
 
-jest.mock("./Components/Settings", () => () => (
-  <div data-testid="mock-settings">Settings</div>
-));
+vi.mock("./Components/Settings", () => ({
+  default: () => (
+    <div data-testid="mock-settings">Settings</div>
+  ),
+}));
 
-jest.mock("./Components/DonationDisplay", () => () => (
-  <div>Donation display</div>
-));
+vi.mock("./Components/DonationDisplay", () => ({
+  default: () => (
+    <div>Donation display</div>
+  ),
+}));
 
-jest.mock("./Components/LegalModals", () => () => <div>Legal modals</div>);
-jest.mock("./Components/CookieBanner", () => () => null);
-jest.mock("./api", () => ({ isAlive: jest.fn() }));
+vi.mock("./Components/LegalModals", () => ({ default: () => <div>Legal modals</div> }));
+vi.mock("./Components/CookieBanner", () => ({ default: () => null }));
+vi.mock("./api", () => ({ isAlive: vi.fn() }));
 
 // JSDOM does not compute layout, so the test provides fixed heights.
 const createRect = (height) => ({
@@ -57,9 +63,9 @@ describe("App auto-hide layout", () => {
 
   beforeEach(() => {
     isAlive.mockResolvedValue(true);
-    jest.useFakeTimers();
+    vi.useFakeTimers();
 
-    getBoundingClientRectMock = jest
+    getBoundingClientRectMock = vi
       .spyOn(HTMLElement.prototype, "getBoundingClientRect")
       .mockImplementation(function mockRect() {
         const testId = this.getAttribute?.("data-testid");
@@ -90,7 +96,7 @@ describe("App auto-hide layout", () => {
         'cookieConsent=true;autoHide=true;fontSize=16;remarksVisibility=true;standardRemarksVisibility=true;hideDepartureCol=false;language="en";bvgDepatureSelectedStations=[{"instanceId":1,"id":"900017101","value":"Test Station","when":0,"results":5,"suburban":true,"subway":true,"tram":true,"bus":true,"ferry":true,"express":true,"regional":true,"destination":null}]',
     });
 
-    global.fetch = jest.fn((url) => {
+    global.fetch = vi.fn((url) => {
       // No header notice unless a test provides one.
       if (typeof url === "string" && url.startsWith("/notice.json")) {
         return Promise.resolve({ ok: false });
@@ -105,11 +111,11 @@ describe("App auto-hide layout", () => {
 
   afterEach(() => {
     act(() => {
-      jest.runOnlyPendingTimers();
+      vi.runOnlyPendingTimers();
     });
-    jest.useRealTimers();
+    vi.useRealTimers();
     getBoundingClientRectMock.mockRestore();
-    jest.resetAllMocks();
+    vi.resetAllMocks();
   });
 
   const serveNotice = (getNotice) => {
@@ -162,7 +168,7 @@ describe("App auto-hide layout", () => {
 
     version = 4;
     await act(async () => {
-      jest.advanceTimersByTime(1800000);
+      vi.advanceTimersByTime(1800000);
     });
 
     expect(await screen.findByText("Updated notice")).toBeTruthy();
@@ -191,12 +197,12 @@ describe("App auto-hide layout", () => {
     expect(screen.getByTestId("notice-countdown")).toBeTruthy();
 
     act(() => {
-      jest.advanceTimersByTime(29000);
+      vi.advanceTimersByTime(29000);
     });
     expect(screen.queryByText("Temporary notice")).toBeTruthy();
 
     act(() => {
-      jest.advanceTimersByTime(1000);
+      vi.advanceTimersByTime(1000);
     });
     expect(screen.queryByText("Temporary notice")).toBeNull();
     expect(document.cookie).toBe(cookieBefore);
@@ -226,7 +232,7 @@ describe("App auto-hide layout", () => {
     });
 
     act(() => {
-      jest.advanceTimersByTime(2000);
+      vi.advanceTimersByTime(2000);
     });
 
     // Auto-hide should release that space again.
@@ -239,7 +245,7 @@ describe("App auto-hide layout", () => {
   });
 
   test("puts the hat on the logo, lets snow fall and sends the U8 through the header in December", async () => {
-    jest.setSystemTime(new Date(2026, 11, 1, 0, 0, 0));
+    vi.setSystemTime(new Date(2026, 11, 1, 0, 0, 0));
     render(<App />);
     await act(async () => {});
     expect(screen.getByTestId("christmas-hat")).toBeTruthy();
@@ -248,7 +254,7 @@ describe("App auto-hide layout", () => {
   });
 
   test("shows no Christmas decoration in January", async () => {
-    jest.setSystemTime(new Date(2027, 0, 1, 0, 0, 0));
+    vi.setSystemTime(new Date(2027, 0, 1, 0, 0, 0));
     render(<App />);
     await act(async () => {});
     expect(screen.queryByTestId("christmas-hat")).toBeNull();

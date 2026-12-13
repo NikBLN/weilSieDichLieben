@@ -18,31 +18,31 @@ describe("isChristmasSeason", () => {
 
 describe("useChristmasSeason", () => {
   afterEach(() => {
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   test("switches off on January 1st without a reload", () => {
-    jest.useFakeTimers();
-    jest.setSystemTime(new Date(2026, 11, 31, 23, 30, 0));
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 11, 31, 23, 30, 0));
 
     const { result } = renderHook(() => useChristmasSeason());
     expect(result.current).toBe(true);
 
     act(() => {
-      jest.advanceTimersByTime(60 * 60 * 1000);
+      vi.advanceTimersByTime(60 * 60 * 1000);
     });
     expect(result.current).toBe(false);
   });
 
   test("switches on on December 1st without a reload", () => {
-    jest.useFakeTimers();
-    jest.setSystemTime(new Date(2026, 10, 30, 23, 30, 0));
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 10, 30, 23, 30, 0));
 
     const { result } = renderHook(() => useChristmasSeason());
     expect(result.current).toBe(false);
 
     act(() => {
-      jest.advanceTimersByTime(60 * 60 * 1000);
+      vi.advanceTimersByTime(60 * 60 * 1000);
     });
     expect(result.current).toBe(true);
   });

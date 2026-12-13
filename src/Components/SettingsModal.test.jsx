@@ -2,7 +2,7 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import SettingsModal from './SettingsModal';
 
 test('calls setSettingsModalVisible on close', () => {
-  const setVisible = jest.fn();
+  const setVisible = vi.fn();
   render(
     <SettingsModal
       settingsModalVisible={true}

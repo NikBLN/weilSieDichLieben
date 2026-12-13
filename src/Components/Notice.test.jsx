@@ -71,7 +71,18 @@ describe("Notice", () => {
   });
 
   test("runs the countdown bar over hideAfter, continuing where it was", () => {
-    jest.useFakeTimers().setSystemTime(new Date("2026-10-18T12:00:00Z"));
+    // jsdom reorders the animation shorthand, so the parts are compared sorted.
+    const countdownAnimation = () =>
+      screen.getByTestId("notice-countdown").style.animation.split(" ").sort();
+    const running = [
+      "-10000ms",
+      "30000ms",
+      "forwards",
+      "linear",
+      "noticeCountdown",
+    ];
+
+    vi.useFakeTimers().setSystemTime(new Date("2026-10-18T12:00:00Z"));
     const now = Date.now();
 
     const notice = { ...vbbNotice, hideAfter: 30 };
@@ -84,12 +95,10 @@ describe("Notice", () => {
       />,
     );
 
-    expect(screen.getByTestId("notice-countdown").style.animation).toBe(
-      "noticeCountdown 30000ms linear -10000ms forwards",
-    );
+    expect(countdownAnimation()).toEqual(running);
 
     // A later re-render keeps the running animation untouched.
-    jest.advanceTimersByTime(5000);
+    vi.advanceTimersByTime(5000);
     rerender(
       <Notice
         notice={notice}
@@ -98,14 +107,12 @@ describe("Notice", () => {
         onClose={() => {}}
       />,
     );
-    expect(screen.getByTestId("notice-countdown").style.animation).toBe(
-      "noticeCountdown 30000ms linear -10000ms forwards",
-    );
-    jest.useRealTimers();
+    expect(countdownAnimation()).toEqual(running);
+    vi.useRealTimers();
   });
 
   test("calls onClose when the close button is clicked", () => {
-    const onClose = jest.fn();
+    const onClose = vi.fn();
     render(<Notice notice={vbbNotice} language="de" onClose={onClose} />);
 
     fireEvent.click(screen.getByRole("button", { name: "Schließen" }));

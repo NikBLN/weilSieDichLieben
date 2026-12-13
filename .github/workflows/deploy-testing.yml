@@ -21,18 +21,18 @@ jobs:
     - name: Set up Node.js
       uses: actions/setup-node@v3
       with:
-        node-version: '20'
+        node-version: '24'
 
     - name: Install dependencies
       run: npm install
 
     - name: Run tests
-      run: npm test -- --watchAll=false
+      run: npm test
 
     - name: Build the project
       run: npm run build
       env:
-        REACT_APP_API_BASE_URL: https://api.weilsiedichlieben.de/v1
+        VITE_API_BASE_URL: https://api.weilsiedichlieben.de/v1
 
     # Keep the test system out of search engines. Appended to the origin
     # lock from public/.htaccess, so it only applies to this deployment.

@@ -38,7 +38,7 @@ Visit [www.weilSieDichLieben.de](https://www.weilSiedichLieben.de) to try the ap
 You can either use the hosted version above or run the project locally.
 
 ### Prerequisites
-- [Node.js](https://nodejs.org/) (tested with Node 20 and 24)
+- [Node.js](https://nodejs.org/) (Node 22.22 or 24.15 and newer; tested with Node 24)
 - npm comes bundled with Node.js
 
 ### Installation
@@ -76,7 +76,7 @@ To run your own copy with real departures, connect it to the public
 
 In development the app talks to `http://localhost:8787/v1` (see
 `.env.development`). To use a different address, create
-`.env.development.local` with `REACT_APP_API_BASE_URL=...`.
+`.env.development.local` with `VITE_API_BASE_URL=...`.
 
 ### Building
 For a production build run:
@@ -88,19 +88,22 @@ The output will be placed in the `build/` directory. The repository contains a G
 To try a branch first, deploy it to `testing.weilsiedichlieben.de` with `gh workflow run deploy-testing.yml --ref <branch>` or via "Run workflow" in the Actions tab.
 
 ### Testing
-This project uses **Jest** together with **React Testing Library**. To run the
+This project uses **Vitest** together with **React Testing Library**. To run the
 test suite execute:
 
 ```bash
-npm test -- --watchAll=false
+npm test             # once
+npm run test:watch   # again on every change
 ```
 
+`npm run lint` checks the code with ESLint.
+
 ## Development
-The React source code lives in the [`src`](./src) directory while static assets such as `index.html` reside in [`public`](./public). Feel free to open issues or pull requests if you want to contribute. Please read our [Code of Conduct](./CODE_OF_CONDUCT.md) before participating.
+The React source code lives in the [`src`](./src) directory while static assets reside in [`public`](./public). The app is built with [Vite](https://vite.dev); its entry page is [`index.html`](./index.html) in the project root. Feel free to open issues or pull requests if you want to contribute. Please read our [Code of Conduct](./CODE_OF_CONDUCT.md) before participating.
 
 ## API
 The app only talks to `https://api.weilsiedichlieben.de/v1`. The base URL is
-set via `REACT_APP_API_BASE_URL` (`.env.development`, `.env.production`) and
+set via `VITE_API_BASE_URL` (`.env.development`, `.env.production`) and
 read in [`src/api/config.js`](./src/api/config.js). All requests go through
 [`src/api/`](./src/api); components never call `fetch` for timetable data
 directly.
@@ -168,8 +171,8 @@ change the version whenever everyone should see the notice again. A notice
 hidden by `hideAfter` is not stored and shows again on the next visit.
 
 [`docs/notice/notice.json`](./docs/notice/notice.json) contains an example.
-`npm start` serves it as `/notice.json` (see
-[`src/setupProxy.js`](./src/setupProxy.js)), so edit it there and reload the
+`npm start` serves it as `/notice.json` (see the `dev-notice` plugin in
+[`vite.config.mjs`](./vite.config.mjs)), so edit it there and reload the
 page to try a notice locally.
 
 ## Cookie Usage
