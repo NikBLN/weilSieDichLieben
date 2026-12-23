@@ -729,10 +729,17 @@ const App = () => {
         <Title level={5}>Angaben gemäß § 5 TMG</Title>
         <Space direction="vertical" size={1}>
           <Text>Nikolas Tsombanis</Text>
+          <Text>c/o Adressgeber #2486</Text>
+          <Text>An der Alten Ziegelei 38</Text>
+          <Text>48157 Münster</Text>
         </Space>
         <Title level={5}>Kontakt</Title>
         <Space direction="vertical" size={1}>
           <Text>
+            Telefon: <a href="tel:+4915204343702">+49 1520 4343702</a>
+          </Text>
+          <Text>
+            E-Mail:{" "}
             <a href="mailto:weilsiedichlieben@posteo.de">
               weilsiedichlieben@posteo.de
             </a>
