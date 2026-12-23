@@ -726,7 +726,7 @@ const App = () => {
             BVG oder dem VBB betrieben.
           </Text>
         </Space>
-        <Title level={5}>Angaben gemäß § 5 TMG</Title>
+        <Title level={5}>Angaben gemäß § 5 DDG</Title>
         <Space direction="vertical" size={1}>
           <Text>Nikolas Tsombanis</Text>
           <Text>c/o Adressgeber #2486</Text>
@@ -746,7 +746,7 @@ const App = () => {
           </Text>
         </Space>
         <Title level={5}>
-          Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV
+          Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
         </Title>
         <Space direction="vertical" size={1}>
           <Text>Nikolas Tsombanis</Text>

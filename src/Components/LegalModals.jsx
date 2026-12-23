@@ -21,7 +21,7 @@ const privacyContent = {
       <Paragraph>
         Der Schutz Ihrer persönlichen Daten ist mir ein besonderes Anliegen. Ich
         verarbeite Ihre Daten daher ausschließlich auf Grundlage der
-        gesetzlichen Bestimmungen (DSGVO, TMG).
+        gesetzlichen Bestimmungen (DSGVO, DDG).
       </Paragraph>
       <Title level={5}>
         2. Erhebung und Speicherung personenbezogener Daten
@@ -122,7 +122,7 @@ const privacyContent = {
       <Paragraph>
         Protecting your personal data is very important to us. Your data is
         processed in accordance with the EU General Data Protection Regulation
-        (GDPR) and the German Telemedia Act (TMG).
+        (GDPR) and the German Digital Services Act (DDG).
       </Paragraph>
       <Title level={5}>2. Data Collected</Title>
       <Paragraph>
