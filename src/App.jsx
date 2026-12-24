@@ -20,6 +20,7 @@ import Icon, {
   MenuOutlined,
 } from "@ant-design/icons";
 import useIsMobile from "./hooks/useIsMobile";
+import useMinWidth from "./hooks/useMinWidth";
 import useChristmasSeason from "./hooks/useChristmasSeason";
 import bvgIcon from "./images/BVG.png";
 import payPalQrCode from "./images/PayPalQrCode.png";
@@ -39,6 +40,7 @@ import DonationDisplay from "./Components/DonationDisplay";
 import CookieBanner from "./Components/CookieBanner";
 import LegalModals from "./Components/LegalModals";
 import Notice from "./Components/Notice";
+import NoticeSticker from "./Components/NoticeSticker";
 import {
   ChristmasHat,
   ChristmasTrain,
@@ -47,6 +49,9 @@ import {
 import { getTranslation } from "./dictionary";
 import { isAlive } from "./api";
 import { fetchNotice, getActiveNotice } from "./notice";
+
+// Below this window width a sticker does not fit between the logo and the icons.
+const STICKER_INLINE_MIN_WIDTH = 1320;
 
 const App = () => {
   const [language, setLanguage] = useState("de");
@@ -98,10 +103,18 @@ const App = () => {
   });
   const isMobile = useIsMobile();
   const screens = Grid.useBreakpoint();
+  const stickerFitsInline = useMinWidth(STICKER_INLINE_MIN_WIDTH);
+  const noticeIsSticker = notice?.style === "sticker";
   // Wide screens show the notice next to the logo, smaller ones in its own row.
-  const noticeInline = !isMobile && Boolean(screens.xl);
+  const noticeInline = noticeIsSticker
+    ? stickerFitsInline
+    : !isMobile && Boolean(screens.xl);
+  // Auto-hide means a screen on the wall: nobody taps a link there, so
+  // notices with a link are left out.
   const noticeVisible =
-    notice != null && notice.version !== closedNoticeVersion;
+    notice != null &&
+    notice.version !== closedNoticeVersion &&
+    !(autoHideEnabled && notice.link);
 
   const { Title, Text } = Typography;
 
@@ -1101,15 +1114,23 @@ const App = () => {
     );
   };
 
-  const renderNotice = () => (
-    <Notice
-      notice={notice}
-      hideAt={noticeHideAt}
-      language={language}
-      isMobile={isMobile}
-      onClose={closeNotice}
-    />
-  );
+  const renderNotice = () =>
+    noticeIsSticker ? (
+      <NoticeSticker
+        notice={notice}
+        language={language}
+        christmas={christmas}
+        onClose={closeNotice}
+      />
+    ) : (
+      <Notice
+        notice={notice}
+        hideAt={noticeHideAt}
+        language={language}
+        isMobile={isMobile}
+        onClose={closeNotice}
+      />
+    );
 
   // Reserve shell space only while the bars are visible.
   const footerVisible = uiVisible && !settingsAreVisible;

@@ -208,6 +208,50 @@ describe("App auto-hide layout", () => {
     expect(document.cookie).toBe(cookieBefore);
   });
 
+  test("keeps a sticker until it is closed and remembers that", async () => {
+    document.cookie = document.cookie.replace("autoHide=true", "autoHide=false");
+    vi.setSystemTime(new Date(2026, 11, 25, 12, 0, 0));
+    serveNotice(() => ({
+      version: 2,
+      style: "sticker",
+      title: "App sticker",
+      link: "https://example.com",
+    }));
+    render(<App />);
+
+    const sticker = await screen.findByRole("link", { name: /App sticker/ });
+    expect(sticker.className).toContain("notice-sticker-christmas");
+
+    await act(async () => {
+      vi.advanceTimersByTime(3600000);
+    });
+    expect(screen.queryByText("App sticker")).toBeTruthy();
+
+    act(() => {
+      screen.getByRole("button", { name: "Close" }).click();
+    });
+    act(() => {
+      vi.advanceTimersByTime(600);
+    });
+    expect(screen.queryByText("App sticker")).toBeNull();
+    expect(document.cookie).toMatch(/^noticeVersion=2;/);
+  });
+
+  test("leaves out a notice with a link while auto-hide is on", async () => {
+    // The cookie of these tests enables auto-hide.
+    serveNotice(() => ({
+      version: 1,
+      title: "Linked notice",
+      link: "https://example.com",
+    }));
+    render(<App />);
+
+    await screen.findByTestId("app-content");
+    await act(async () => {});
+
+    expect(screen.queryByTestId("notice")).toBeNull();
+  });
+
   test("shows no notice when notice.json is missing", async () => {
     render(<App />);
 

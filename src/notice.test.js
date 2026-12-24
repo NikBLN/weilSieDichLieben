@@ -1,6 +1,7 @@
 import {
   fetchNotice,
   getActiveNotice,
+  getNoticeLink,
   localize,
   stripJsonComments,
 } from "./notice";
@@ -47,6 +48,23 @@ describe("getActiveNotice", () => {
     expect(getActiveNotice({ ...notice, hideAfter: 0 })).toBeNull();
   });
 
+  test("accepts only https links", () => {
+    const linked = {
+      ...notice,
+      link: "https://example.com/app",
+      linkAndroid: "https://example.com",
+    };
+
+    expect(getActiveNotice(linked)).toBe(linked);
+    expect(
+      getActiveNotice({ ...notice, link: "http://example.com" }),
+    ).toBeNull();
+    expect(
+      getActiveNotice({ ...notice, link: "javascript:alert(1)" }),
+    ).toBeNull();
+    expect(getActiveNotice({ ...linked, linkAndroid: 1 })).toBeNull();
+  });
+
   test("treats date-only bounds as whole local days", () => {
     const windowed = { ...notice, from: "2026-10-18", until: "2026-10-20" };
 
@@ -65,6 +83,44 @@ describe("getActiveNotice", () => {
     expect(
       getActiveNotice(windowed, Date.parse("2026-10-18T12:01:00+02:00")),
     ).toBeNull();
+  });
+});
+
+describe("getNoticeLink", () => {
+  const notice = {
+    link: "https://example.com/store",
+    linkAndroid: "https://example.com/android",
+  };
+  const MAC = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)";
+  const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_4 like Mac OS X)";
+  const ANDROID = "Mozilla/5.0 (Linux; Android 16; Pixel 9)";
+
+  test("opens a new tab so the board stays open", () => {
+    expect(getNoticeLink(notice, MAC)).toEqual({
+      href: "https://example.com/store",
+      rel: "noreferrer",
+      target: "_blank",
+    });
+  });
+
+  test("stays in the tab on iPhones, where the App Store app opens", () => {
+    expect(getNoticeLink(notice, IPHONE)).toEqual({
+      href: "https://example.com/store",
+      rel: "noreferrer",
+    });
+  });
+
+  test("uses linkAndroid on Android, or link without one", () => {
+    expect(getNoticeLink(notice, ANDROID).href).toBe(
+      "https://example.com/android",
+    );
+    expect(getNoticeLink({ link: notice.link }, ANDROID).href).toBe(
+      "https://example.com/store",
+    );
+  });
+
+  test("returns null without a link", () => {
+    expect(getNoticeLink({}, MAC)).toBeNull();
   });
 });
 

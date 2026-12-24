@@ -9,10 +9,14 @@
 //
 //   "title": "Text" oder { "de": "Text", "en": "Text" }
 //     Pflicht. Hauptzeile. {image} setzt das Bild an diese Stelle,
-//     ohne Platzhalter steht es hinter dem Titel.
+//     ohne Platzhalter steht es hinter dem Titel (nicht beim Sticker).
 //
 //   "active": true
 //     Optional. false blendet den Hinweis aus. Standard: true.
+//
+//   "style": "sticker"
+//     Optional. Zeigt den Hinweis als schräg aufgeklebten, gelben Sticker, das
+//     Bild steht dann links. Ohne das Feld erscheint der gelb umrandete Kasten.
 //
 //   "from": "2026-10-18"
 //   "until": "2026-11-30T18:00:00+01:00"
@@ -21,13 +25,25 @@
 //
 //   "hideAfter": 30
 //     Optional. Sekunden, nach denen der Hinweis für diesen Besuch
-//     verschwindet. Ein Balken unten zeigt die Restzeit. Setzt kein Cookie.
+//     verschwindet. Im Kasten zeigt ein Balken unten die Restzeit. Ohne das
+//     Feld bleibt der Hinweis, bis man ihn mit ✕ schließt. Setzt kein Cookie.
+//
+//   "link": "https://..."
+//     Optional. Ein Tipp auf den Hinweis öffnet diese Adresse, nur https.
+//     Mit Link erscheint der Hinweis nicht, wenn Header und Footer automatisch
+//     ausgeblendet werden (Tafel an der Wand).
+//
+//   "linkAndroid": "https://..."
+//     Optional. Andere Adresse für Android-Geräte.
 //
 //   "badge": { "de": "NEU", "en": "NEW" }
-//     Optional. Kleines gelbes Label vor dem Titel.
+//     Optional. Kleines gelbes Label vor dem Titel, nur im Kasten.
 //
 //   "text": { "de": "Text", "en": "Text" }
 //     Optional. Kleinere zweite Zeile.
+//
+//   "tag": { "de": "Text", "en": "Text" }
+//     Optional. Kleiner schwarzer Zusatz unten rechts, nur beim Sticker.
 //
 //   "image": "/VBB.png"
 //     Optional. Pfad zum Bild auf dem Webserver. Bild per FTP hochladen
@@ -41,18 +57,23 @@
 // Anführungszeichen oder ein falsches Datum), erscheint gar kein Hinweis.
 // Nach dem letzten Feld kein Komma.
 {
-  "version": 1,
+  "version": 2,
   "active": true,
-  "from": "2026-10-18",
-  "badge": { "de": "NEU", "en": "NEW" },
+  "style": "sticker",
+  "until": "2027-01-31",
+  "link": "https://apps.apple.com/de/app/takt-berlin/id6798798719",
+  "linkAndroid": "https://takt-app.de",
   "title": {
-    "de": "Abfahrtsdaten jetzt direkt vom {image}",
-    "en": "Departure data now directly from {image}"
+    "de": "Takt.Berlin jetzt als iPhone-App",
+    "en": "Takt.Berlin is now an iPhone app"
   },
   "text": {
-    "de": "Wir sollten damit weniger Ausfälle verzeichnen. Danke an den VBB!",
-    "en": "This should mean fewer outages. Thanks to VBB!"
+    "de": "Mit Widgets und Live-Karte",
+    "en": "With widgets and live map"
   },
-  "image": "/VBB.png",
-  "imageAlt": "VBB"
+  "tag": {
+    "de": "Android kommt bald!",
+    "en": "Android coming soon!"
+  },
+  "image": "/takt.png"
 }

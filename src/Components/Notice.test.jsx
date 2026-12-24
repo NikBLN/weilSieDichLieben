@@ -64,6 +64,24 @@ describe("Notice", () => {
     expect(container.querySelector("img")).toBeNull();
   });
 
+  test("links the box, but not the close button", () => {
+    const { rerender } = render(
+      <Notice
+        notice={{ ...vbbNotice, link: "https://example.com" }}
+        language="de"
+        onClose={() => {}}
+      />,
+    );
+
+    const link = screen.getByRole("link");
+    expect(link.getAttribute("href")).toBe("https://example.com");
+    expect(link.textContent).toContain("Danke an den VBB!");
+    expect(link.contains(screen.getByRole("button"))).toBe(false);
+
+    rerender(<Notice notice={vbbNotice} language="de" onClose={() => {}} />);
+    expect(screen.queryByRole("link")).toBeNull();
+  });
+
   test("shows no countdown bar for a permanent notice", () => {
     render(<Notice notice={vbbNotice} language="de" onClose={() => {}} />);
 

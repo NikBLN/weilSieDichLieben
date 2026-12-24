@@ -251,6 +251,205 @@ antd-custom-cell {
   }
 }
 
+/* Header notice as a sticker (Components/NoticeSticker.jsx). It is turned with
+   a transform, so it sticks out of its box a little; the margins and the
+   header padding leave room for that. */
+.notice-sticker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  margin: 3px 0;
+  font-family: "DotMatrix";
+  font-size: 18px;
+  line-height: 1;
+  color: #f0d722;
+}
+
+.notice-sticker-body {
+  --tilt: -2.5deg;
+  --corner: 15px;
+  position: relative;
+  display: block;
+  min-width: 0;
+  transform: rotate(var(--tilt));
+  color: black;
+  text-decoration: none;
+}
+
+.notice-sticker-body:hover {
+  color: black;
+}
+
+.notice-sticker-body:focus-visible {
+  outline: 2px solid #f0d722;
+  outline-offset: 3px;
+  border-radius: 13px;
+}
+
+/* White cutting edge; the top right corner is missing where it comes off */
+.notice-sticker-edge {
+  display: block;
+  padding: 4px;
+  border-radius: 13px;
+  background: #ffffff;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--corner)) 0,
+    100% var(--corner),
+    100% 100%,
+    0 100%
+  );
+}
+
+.notice-sticker-christmas .notice-sticker-edge {
+  background: repeating-linear-gradient(
+    135deg,
+    #c8202b 0 8px,
+    #ffffff 8px 16px
+  );
+}
+
+.notice-sticker-face {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 5px 14px 5px 5px;
+  border-radius: 10px;
+  background: #f0d722;
+}
+
+/* The arrow is drawn a little bolder to match the dot matrix letters. */
+.notice-sticker-face .anticon svg {
+  stroke: currentColor;
+  stroke-width: 50;
+}
+
+.notice-sticker-image {
+  flex: none;
+  height: 46px;
+  border-radius: 9px;
+}
+
+.notice-sticker-title,
+.notice-sticker-text {
+  display: block;
+  text-wrap: balance;
+}
+
+.notice-sticker-text {
+  margin-top: 7px;
+  font-size: 0.75em;
+}
+
+/* Back of the sticker, folded over */
+.notice-sticker-corner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--corner);
+  height: var(--corner);
+  border-bottom-left-radius: 5px;
+  background: #cfc9b4;
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+
+.notice-sticker-tag {
+  position: absolute;
+  right: 0;
+  bottom: -8px;
+  transform: rotate(4deg);
+  padding: 4px 5px 3px 7px;
+  border: 2px solid #f0d722;
+  border-radius: 5px;
+  background: black;
+  color: #f0d722;
+  font-size: 0.64em;
+  white-space: nowrap;
+}
+
+.notice-sticker-close {
+  flex: none;
+  display: flex;
+  /* Larger touch target than the icon, without taking more room */
+  padding: 13px 8px 13px 10px;
+  margin: -13px -8px -13px -10px;
+  border: none;
+  background: none;
+  color: #f0d722;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* After a click on the close button, see PEEL_MS in the component. */
+.notice-sticker-peel {
+  animation: stickerPeel 600ms ease-in forwards;
+  pointer-events: none;
+}
+
+.notice-sticker-close:disabled {
+  visibility: hidden;
+}
+
+@keyframes stickerPeel {
+  0% {
+    transform: rotate(var(--tilt));
+    opacity: 1;
+  }
+  35% {
+    transform: translateY(6px) rotate(3deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(42px) rotate(9deg);
+    opacity: 0;
+  }
+}
+
+/* Mobile: own row below the logo; scales down on narrow phones */
+@media screen and (max-width: 575px) {
+  .notice-sticker {
+    gap: 10px;
+    margin: 6px 0;
+    font-size: min(14.5px, 3.75vw);
+  }
+
+  .notice-sticker-body {
+    --tilt: -2deg;
+    --corner: 13px;
+  }
+
+  .notice-sticker-edge {
+    padding: 3px;
+    border-radius: 12px;
+  }
+
+  .notice-sticker-face {
+    gap: 9px;
+    padding-right: 12px;
+    border-radius: 9px;
+  }
+
+  .notice-sticker-image {
+    height: 2.9em;
+    border-radius: 8px;
+  }
+
+  .notice-sticker-text {
+    margin-top: 6px;
+  }
+
+  .notice-sticker-tag {
+    right: -5px;
+    padding: 3px 4px 2px 6px;
+    font-size: 0.72em;
+  }
+
+  .notice-sticker-close {
+    font-size: 18px;
+  }
+}
+
 /* Mobile styles (< 576px) */
 @media screen and (max-width: 575px) {
   body {
