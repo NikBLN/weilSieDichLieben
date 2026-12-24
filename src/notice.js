@@ -28,6 +28,10 @@ const parseBoundary = (value, endOfDay) => {
   return Date.parse(value);
 };
 
+// Links only lead to other websites, so anything but https is a mistake.
+const isValidLink = (value) =>
+  value == null || (typeof value === "string" && /^https:\/\/\S+$/.test(value));
+
 // Returns the notice if it should be shown at `now`, otherwise null.
 // Anything malformed hides the notice instead of breaking the page.
 export const getActiveNotice = (notice, now = Date.now()) => {
@@ -35,6 +39,9 @@ export const getActiveNotice = (notice, now = Date.now()) => {
   if (notice.active === false) return null;
   if (!Number.isFinite(notice.version)) return null;
   if (!localize(notice.title, "de")) return null;
+  if (!isValidLink(notice.link) || !isValidLink(notice.linkAndroid)) {
+    return null;
+  }
 
   const from = parseBoundary(notice.from, false);
   const until = parseBoundary(notice.until, true);
@@ -49,6 +56,18 @@ export const getActiveNotice = (notice, now = Date.now()) => {
   if (until != null && now > until) return null;
 
   return notice;
+};
+
+// Where a tap on the notice leads on this device, as attributes for the <a>,
+// or null without a link. Android devices get "linkAndroid" if there is one.
+// Links open in a new tab so the board stays open. Not on iPhone and iPad:
+// iOS hands App Store links to the App Store app and would leave an empty tab.
+export const getNoticeLink = (notice, userAgent = navigator.userAgent) => {
+  const href =
+    (/Android/i.test(userAgent) && notice.linkAndroid) || notice.link;
+  if (!href) return null;
+  const isIos = /iPhone|iPad|iPod/.test(userAgent);
+  return { href, rel: "noreferrer", ...(isIos ? {} : { target: "_blank" }) };
 };
 
 // notice.json may contain // and /* */ comments to document the fields.

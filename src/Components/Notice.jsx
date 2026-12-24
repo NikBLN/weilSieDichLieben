@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { CloseOutlined } from "@ant-design/icons";
 import { getTranslation } from "../dictionary";
-import { localize } from "../notice";
+import { getNoticeLink, localize } from "../notice";
 
 const YELLOW = "#f0d722";
 const IMAGE_PLACEHOLDER = "{image}";
@@ -12,6 +12,8 @@ const Notice = ({ notice, hideAt, language, onClose, isMobile }) => {
   const badge = localize(notice.badge, language);
   const title = localize(notice.title, language);
   const text = localize(notice.text, language);
+  const link = getNoticeLink(notice);
+  const Frame = link ? "a" : "div";
   const countdownDuration = notice.hideAfter * 1000;
   // Computed once per countdown: a later re-render must not change the delay,
   // or the browser would move the running bar forward.
@@ -77,8 +79,12 @@ const Notice = ({ notice, hideAt, language, onClose, isMobile }) => {
         color: YELLOW,
       }}
     >
-      <div
+      <Frame
+        {...link}
         style={{
+          display: "block",
+          color: "inherit",
+          textDecoration: "none",
           position: "relative",
           overflow: "hidden",
           border: `2px solid ${YELLOW}`,
@@ -122,7 +128,7 @@ const Notice = ({ notice, hideAt, language, onClose, isMobile }) => {
           </div>
         )}
         {hideAt != null && notice.hideAfter != null && renderCountdown()}
-      </div>
+      </Frame>
       <button
         type="button"
         onClick={onClose}

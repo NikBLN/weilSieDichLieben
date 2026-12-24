@@ -52,7 +52,7 @@ App (main state manager)
 ├── Settings (configuration panel)
 │   ├── SettingsModal (station editing)
 │   └── StationFinder (station search/add)
-├── Notice (header notice from notice.json)
+├── Notice / NoticeSticker (header notice from notice.json)
 ├── DepartureDisplay (main view)
 │   └── DepartureTable (departure list)
 ├── DonationDisplay, CookieBanner, LegalModals
@@ -77,7 +77,8 @@ App (main state manager)
 
 ### Header Notice
 
-- `src/notice.js` loads `/notice.json` from the web server (on start and every 30 minutes) and checks it; `Components/Notice.jsx` renders it in the header.
+- `src/notice.js` loads `/notice.json` from the web server (on start and every 30 minutes) and checks it; `Components/Notice.jsx` renders it in the header as a framed box, `Components/NoticeSticker.jsx` as a sticker (`"style": "sticker"`, looks in `index.css`).
+- `link` makes the notice tappable (`getNoticeLink`; `linkAndroid` for Android). While auto-hide is on, notices with a link are left out. No external scripts or images and no tracking: images come from the own web server.
 - The file is maintained via FTP and is not in the repository; the commented example `docs/notice/notice.json` lists all fields and is served by the `dev-notice` plugin in `vite.config.mjs` in development (see README "Header notice").
 - Closing stores the notice `version` in the `noticeVersion` cookie (only with consent); a different version shows it again.
 
