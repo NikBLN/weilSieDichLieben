@@ -66,7 +66,7 @@ const dictionary = {
     whyDonateP2:
       "Während des Spendenprozesses kannst du anfordern, als Unterstützer auf dieser Website anerkannt zu werden. Dein Name, Twitter-Handle, Instagram-Handle oder andere Informationen werden am Ende der Website angezeigt, damit alle Benutzer sie sehen können! Ich aktualisiere die Spenden manuell jeden Tag, also bitte sei geduldig, wenn dein Name nicht sofort angezeigt wird.",
     whyDonateP3:
-      "Ich glaube daran, diese Website allen kostenlos und ohne Werbung zur Verfügung zu stellen, daher wird es keine zusätzlichen Premium-Funktionen geben, abgesehen von dieser coolen Anzeigetafel.",
+      "Diese Website bleibt für alle kostenlos, ohne Werbung von Dritten und ohne Premium-Funktionen. Für unterwegs gibt es zusätzlich meine iPhone-App Takt.Berlin mit einem kleinen Jahresabo. Auch damit unterstützt du den Betrieb dieser Website.",
   },
   en: {
     acceptCookies: "Accept cookies",
@@ -134,7 +134,7 @@ const dictionary = {
     whyDonateP2:
       "During the donation process, you can request to be acknowledged as a supporter on this website. Your name, Twitter handle, Instagram handle, or other information will be displayed at the bottom of the website for all users to see! I'm updating the donations manually each day, so please be patient if your name doesn't show up immediately.",
     whyDonateP3:
-      "I believe in providing this website to everyone for free and without ads, so there won't be any additional premium features aside from this cool departure board.",
+      "This website stays free for everyone, with no third-party ads and no premium features. For when you're on the go, there's also my iPhone app Takt.Berlin with a small yearly subscription. It helps keep this website running, too.",
   },
 };
 
